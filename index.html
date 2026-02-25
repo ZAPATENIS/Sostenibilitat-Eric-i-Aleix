@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ODS 12 NEXUS | Eric & Aleix Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div id="scroll-progress"></div>
+
+    <div id="loader">
+        <div class="loader-content">
+            <div class="leaf-spinner"></div>
+            <h2>Sostenibilitat en marxa</h2>
+            <p>Preparant l'entorn digital d'Eric i Aleix...</p>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container nav-flex">
+            <div class="logo">ECO<span>NEXUS</span></div>
+            <ul class="nav-links">
+                <li><a href="#hero" class="hover-underline">Inici</a></li>
+                <li><a href="#diagnosi" class="hover-underline">Riscos</a></li>
+                <li><a href="#calculadora" class="hover-underline">Simulador</a></li>
+                <li><a href="#equip" class="hover-underline">Equip</a></li>
+                <li><button class="btn btn-nav" onclick="showContact()">SMX1 PROJECT</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header id="hero" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <span class="badge">Acció Realitzada 2026</span>
+                <h1>Producció i <span class="green-text">Consum</span> Conscient.</h1>
+                <p>A l'Institut L'Estatut hem detectat una manca d'informació sobre l'ODS 12. La nostra missió és transformar dades en acció directa per a un futur viable.</p>
+                <div class="hero-btns">
+                    <button class="btn btn-primary" onclick="scrollToId('calculadora')">Simulador Pro <i class="fas fa-arrow-right"></i></button>
+                    <button class="btn btn-secondary" onclick="scrollToId('diagnosi')">Anàlisi de Riscos</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="experience-badge">100% Viable</div>
+                <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80" alt="Eco Tech">
+            </div>
+        </div>
+    </header>
+
+    <section id="diagnosi" class="section">
+        <div class="container">
+            <h2 class="title-main">Diagnòstic de Riscos Detectats</h2>
+            <div class="risk-grid">
+                <div class="risk-item">
+                    <div class="icon-box"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Seguretat Legal</h3>
+                    <p>Sancions econòmiques greus per incompliment de les normatives de residus actuals.</p>
+                    <button class="btn btn-card" onclick="openModal('legal')">Explora dades</button>
+                </div>
+                <div class="risk-item">
+                    <div class="icon-box"><i class="fas fa-leaf"></i></div>
+                    <h3>Impacte Ambiental</h3>
+                    <p>Esgotament de recursos naturals i contaminació irreversible del nostre entorn.</p>
+                    <button class="btn btn-card" onclick="openModal('eco')">Explora dades</button>
+                </div>
+                <div class="risk-item">
+                    <div class="icon-box"><i class="fas fa-heartbeat"></i></div>
+                    <h3>Salut Pública</h3>
+                    <p>Afectació directa a la salut dels consumidors per una producció no responsable.</p>
+                    <button class="btn btn-card" onclick="openModal('salut')">Explora dades</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="calculadora" class="section-calc">
+        <div class="container">
+            <div class="calc-box">
+                <div class="calc-info">
+                    <h2>Simulador d'Impacte ODS 12</h2>
+                    <p>Ajusta els controladors per analitzar la teva puntuació de consum responsable.</p>
+                    
+                    <div class="range-container">
+                        <div class="range-labels">
+                            <span><i class="fas fa-recycle"></i> Reciclatge Domèstic</span>
+                            <span class="range-num" id="n1">0%</span>
+                        </div>
+                        <input type="range" min="0" max="100" value="0" class="pro-slider" id="s1" oninput="updateScore()">
+                    </div>
+
+                    <div class="range-container">
+                        <div class="range-labels">
+                            <span><i class="fas fa-plug"></i> Estalvi d'Energia</span>
+                            <span class="range-num" id="n2">0%</span>
+                        </div>
+                        <input type="range" min="0" max="100" value="0" class="pro-slider" id="s2" oninput="updateScore()">
+                    </div>
+
+                    <div class="range-container">
+                        <div class="range-labels">
+                            <span><i class="fas fa-shopping-bag"></i> Consum Responsable</span>
+                            <span class="range-num" id="n3">0%</span>
+                        </div>
+                        <input type="range" min="0" max="100" value="0" class="pro-slider" id="s3" oninput="updateScore()">
+                    </div>
+                </div>
+                
+                <div class="calc-visual">
+                    <div id="status-badge" class="status-badge">ESPERANT DADES</div>
+                    <div class="main-score">
+                        <svg class="progress-ring" width="220" height="220">
+                            <circle class="progress-ring__circle-bg" stroke="rgba(255,255,255,0.1)" stroke-width="12" fill="transparent" r="90" cx="110" cy="110"/>
+                            <circle class="progress-ring__circle" id="ring" stroke="#10b981" stroke-width="12" stroke-linecap="round" fill="transparent" r="90" cx="110" cy="110"/>
+                        </svg>
+                        <div class="score-text">
+                            <span id="final-val">0</span>
+                            <small>PUNTS</small>
+                        </div>
+                    </div>
+                    <p id="feedback-msg">Ajusta els valors per començar</p>
+                </div>
+            </div>
+
+            <div id="tips-container" class="tips-box-pro" style="display: none;">
+                <div class="tip-header">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>Full de Ruta per Millorar:</h3>
+                </div>
+                <ul id="tips-list" class="pro-tips-list"></ul>
+            </div>
+        </div>
+    </section>
+
+    <footer id="equip">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <div class="logo">ECO<span>NEXUS</span></div>
+                <p>Projecte de sensibilització per a SMX1.</p>
+            </div>
+            <div class="footer-authors">
+                <p><strong>Autors:</strong> Eric Rodó Torres & Aleix Durán Miñano</p>
+                <p>Institut L'Estatut - 2026</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="modal" class="modal" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <h3 id="modal-title"></h3>
+            <p id="modal-text"></p>
+            <button class="btn btn-primary" onclick="closeModal()">Entès</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

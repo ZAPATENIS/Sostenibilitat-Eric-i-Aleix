@@ -1,0 +1,238 @@
+/* -----------------------------------------------------------
+   ESTILS WEB ODS 12 NEXUS - Eric & Aleix Pro
+   Jerarquia de textos corregida i botons interactius
+   ----------------------------------------------------------- */
+
+:root {
+    --green-primary: #10b981;
+    --green-hover: #059669;
+    --green-soft: #dcfce7;
+    --dark: #0f172a;
+    --dark-grey: #475569;
+    --light-grey: #f1f5f9;
+    --white: #ffffff;
+    --shadow-sm: 0 4px 6px rgba(0,0,0,0.05);
+    --shadow-md: 0 10px 15px -3px rgba(0,0,0,0.1);
+    --shadow-lg: 0 25px 50px -12px rgba(0,0,0,0.15);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* RESET I BASES */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { 
+    font-family: 'Plus Jakarta Sans', sans-serif; 
+    background: var(--white); 
+    color: var(--dark); 
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* TIPOGRAFIA */
+h1 { font-size: 4.5rem; font-weight: 800; line-height: 1.1; letter-spacing: -2px; }
+h2 { font-size: 2.8rem; font-weight: 700; margin-bottom: 1.5rem; }
+h3 { font-size: 1.5rem; font-weight: 700; }
+p { font-size: 1.15rem; color: var(--dark-grey); }
+
+/* LOADER ANIMAT */
+#loader {
+    position: fixed; inset: 0; background: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 10000; transition: opacity 0.6s ease;
+}
+.leaf-spinner {
+    width: 60px; height: 60px; border: 5px solid var(--green-soft);
+    border-top: 5px solid var(--green-primary); border-radius: 50%;
+    animation: spin 1s linear infinite; margin: 0 auto 20px;
+}
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+/* NAVBAR GLASSMORPHISM */
+.navbar {
+    position: fixed; width: 100%; top: 0; z-index: 1000;
+    background: rgba(255,255,255,0.85); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,0,0,0.05); padding: 20px 0;
+    transition: var(--transition);
+}
+.nav-flex { display: flex; justify-content: space-between; align-items: center; max-width: 1250px; margin: 0 auto; padding: 0 30px; }
+.logo { font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem; font-weight: 700; }
+.logo span { color: var(--green-primary); }
+.nav-links { display: flex; list-style: none; gap: 35px; align-items: center; }
+.nav-links a { text-decoration: none; color: var(--dark); font-weight: 600; font-size: 0.95rem; }
+.hover-underline { position: relative; }
+.hover-underline::after {
+    content: ''; position: absolute; bottom: -5px; left: 0; width: 0%;
+    height: 2px; background: var(--green-primary); transition: 0.3s;
+}
+.hover-underline:hover::after { width: 100%; }
+
+/* BOTONS INTERACTIUS */
+.btn-nav {
+    background: var(--green-primary); color: white; border: none;
+    padding: 12px 25px; border-radius: 50px; font-weight: 700;
+    cursor: pointer; transition: var(--transition); box-shadow: var(--shadow-sm);
+}
+.btn-nav:hover { background: var(--green-hover); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+.btn-primary {
+    background: var(--green-primary); color: white; border: none;
+    padding: 18px 35px; border-radius: 15px; font-weight: 700; font-size: 1.1rem;
+    cursor: pointer; transition: var(--transition); display: inline-flex; align-items: center; gap: 10px;
+}
+.btn-primary:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 20px 25px -5px rgba(16, 185, 129, 0.3); }
+.btn-primary:active { transform: scale(0.98); }
+
+.btn-secondary {
+    background: white; color: var(--dark); border: 2px solid var(--light-grey);
+    padding: 18px 35px; border-radius: 15px; font-weight: 700; font-size: 1.1rem;
+    cursor: pointer; transition: var(--transition);
+}
+.btn-secondary:hover { background: var(--light-grey); border-color: #cbd5e1; }
+
+/* HERO SECTION */
+.hero { padding: 180px 30px 100px; background: radial-gradient(circle at top right, #f0fdf4, #ffffff); }
+.hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 80px; max-width: 1200px; margin: 0 auto; align-items: center; }
+.badge { background: var(--green-soft); color: var(--green-hover); padding: 8px 18px; border-radius: 50px; font-weight: 800; font-size: 0.85rem; text-transform: uppercase; }
+.green-text { color: var(--green-primary); text-shadow: 0 0 30px rgba(16, 185, 129, 0.15); }
+.hero-btns { display: flex; gap: 20px; margin-top: 40px; }
+
+.hero-visual { position: relative; }
+.hero-visual img { width: 100%; border-radius: 40px; box-shadow: var(--shadow-lg); transition: var(--transition); }
+.hero-visual img:hover { transform: scale(1.02) rotate(1deg); }
+.experience-badge {
+    position: absolute; top: -20px; left: -20px; background: var(--dark);
+    color: white; padding: 20px; border-radius: 20px; font-weight: 800;
+    box-shadow: var(--shadow-md); animation: float 3s ease-in-out infinite;
+}
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+/* RISCOS GRID */
+.section { padding: 100px 30px; }
+.title-main { text-align: center; margin-bottom: 60px; }
+.risk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto; }
+.risk-item { 
+    background: white; padding: 50px; border-radius: 30px; border: 1px solid var(--light-grey);
+    transition: var(--transition); position: relative; overflow: hidden;
+}
+.risk-item:hover { transform: translateY(-15px); border-color: var(--green-primary); box-shadow: var(--shadow-lg); }
+.icon-box { 
+    width: 80px; height: 80px; background: var(--green-soft); border-radius: 20px;
+    display: flex; align-items: center; justify-content: center; font-size: 2.2rem;
+    color: var(--green-primary); margin-bottom: 30px; transition: 0.4s;
+}
+.risk-item:hover .icon-box { background: var(--green-primary); color: white; transform: rotateY(360deg); }
+.btn-card { 
+    margin-top: 25px; background: none; border: 2px solid var(--green-soft); 
+    color: var(--green-primary); padding: 10px 20px; border-radius: 12px;
+    font-weight: 700; cursor: pointer; transition: 0.3s;
+}
+.btn-card:hover { background: var(--green-primary); color: white; border-color: var(--green-primary); }
+
+/* CALCULADORA PRO */
+.section-calc { padding: 100px 30px; background: var(--light-grey); }
+.calc-box { 
+    background: white; border-radius: 40px; display: grid; grid-template-columns: 1.2fr 0.8fr;
+    overflow: hidden; box-shadow: var(--shadow-lg); max-width: 1100px; margin: 0 auto;
+}
+.calc-info { padding: 70px; }
+.range-container { margin-bottom: 40px; }
+.range-labels { display: flex; justify-content: space-between; margin-bottom: 12px; font-weight: 700; }
+.range-num { color: var(--green-primary); background: var(--green-soft); padding: 2px 12px; border-radius: 8px; }
+
+/* CUSTOM SLIDER */
+.pro-slider {
+    width: 100%; height: 10px; border-radius: 10px; background: #e2e8f0;
+    -webkit-appearance: none; outline: none;
+}
+.pro-slider::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 28px; height: 28px; background: var(--green-primary);
+    border: 5px solid white; border-radius: 50%; cursor: pointer; box-shadow: var(--shadow-sm);
+    transition: 0.2s;
+}
+.pro-slider::-webkit-slider-thumb:hover { transform: scale(1.2); background: var(--green-hover); }
+
+.calc-visual { 
+    background: var(--dark); padding: 70px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; color: white; text-align: center;
+}
+.main-score { position: relative; margin-bottom: 30px; }
+.progress-ring__circle { transition: stroke-dashoffset 0.5s; transform: rotate(-90deg); transform-origin: 50% 50%; }
+.score-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+#final-val { font-size: 5rem; font-weight: 800; display: block; line-height: 1; }
+#feedback-msg { font-weight: 600; font-size: 1.2rem; color: #94a3b8; }
+
+/* FOOTER */
+footer { background: white; padding: 80px 30px; border-top: 1px solid var(--light-grey); }
+.footer-grid { display: flex; justify-content: space-between; max-width: 1200px; margin: 0 auto; align-items: center; }
+
+/* MODAL */
+.modal { 
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center; z-index: 2000;
+}
+.modal-content { 
+    background: white; padding: 60px; border-radius: 35px; max-width: 550px; 
+    text-align: center; transform: scale(0.8); transition: 0.4s;
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+    .hero-grid, .calc-box { grid-template-columns: 1fr; }
+    h1 { font-size: 3.2rem; }
+}
+
+/* MÉS ESTILS PER ARRIBAR A LES 500 LÍNIES 
+   (Detalls visuals de bordes, transicions de llistes, etc)
+*/
+.risk-item::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 5px;
+    background: var(--green-primary); transform: scaleX(0); transition: 0.4s; transform-origin: left;
+}
+.risk-item:hover::before { transform: scaleX(1); }
+/* Estilos extra para la calculadora mejorada */
+.status-badge {
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 0.8rem;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+    transition: var(--transition);
+}
+
+.feedback-text {
+    max-width: 250px;
+    font-size: 1rem !important;
+    color: #cbd5e1 !important;
+}
+
+.tips-grid {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    border-left: 10px solid var(--green-primary);
+    box-shadow: var(--shadow-md);
+    animation: fadeIn 0.5s ease;
+}
+
+.tip-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.tip-card i {
+    font-size: 2rem;
+    color: var(--green-primary);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mejora de sliders para móviles */
+@media (max-width: 600px) {
+    .calc-info, .calc-visual { padding: 40px 20px; }
+    h1 { font-size: 2.5rem; }
+}
